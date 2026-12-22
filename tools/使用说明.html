@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>对白 使用说明</title>
+<style>
+@font-face{font-family:hei;src:url("../app/src/main/assets/fonts/NotoSansSC.ttf");font-weight:100 900}
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{width:210mm;height:297mm;padding:11.5mm 16mm 8mm;font:400 9.3pt/1.52 hei;color:#1a1a1a;background:#fff;overflow:hidden}
+header{display:flex;align-items:center;gap:5mm;padding-bottom:4mm;border-bottom:.35mm solid #1a1a1a}
+header svg{width:16mm;height:16mm;border-radius:3.2mm;flex:none}
+h1{font-size:20pt;font-weight:700;line-height:1.2}
+header p{color:#666;font-size:9.4pt}
+h2{font-size:11.6pt;font-weight:700;margin:4mm 0 1.3mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+ol,ul{padding-left:4.4mm}
+li{margin:.5mm 0}
+li::marker{color:#888}
+table{width:100%;border-collapse:collapse}
+p+table{margin-top:1.6mm}
+p+ul{margin-top:.8mm}
+td{padding:1.05mm 0;border-bottom:.2mm solid #e2e2de;vertical-align:top}
+td:first-child{width:33mm;font-weight:600;white-space:nowrap}
+tr:first-child td{border-top:.2mm solid #e2e2de}
+b{font-weight:600}
+.note{color:#666;font-size:8.9pt;margin-top:1.3mm}
+</style>
+<header>
+<svg viewBox="17 17 74 74"><rect width="108" height="108" fill="#1A1A1A"/><g transform="translate(54 54) scale(0.88) translate(-54 -54.6)"><path d="M29,29 h50 a4,4 0 0 1 4,4 v24 a4,4 0 0 1 -4,4 h-50 a4,4 0 0 1 -4,-4 v-24 a4,4 0 0 1 4,-4 z" fill="#FAFAF7"/><path d="M49.2,38.4 v13.2 a1.3,1.3 0 0 0 2,1.1 l10.4,-6.6 a1.3,1.3 0 0 0 0,-2.2 l-10.4,-6.6 a1.3,1.3 0 0 0 -2,1.1 z" fill="#1A1A1A"/><path d="M31.8,68.1 h4.4 a1.3,1.3 0 0 1 1.3,1.3 v0 a1.3,1.3 0 0 1 -1.3,1.3 h-4.4 a1.3,1.3 0 0 1 -1.3,-1.3 v-0 a1.3,1.3 0 0 1 1.3,-1.3 z" fill="#FAFAF7"/><path d="M43.7,67.2 h31.6 a2.2,2.2 0 0 1 2.2,2.2 v0 a2.2,2.2 0 0 1 -2.2,2.2 h-31.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-0 a2.2,2.2 0 0 1 2.2,-2.2 z" fill="#FAFAF7"/><path d="M31.8,76.7 h4.4 a1.3,1.3 0 0 1 1.3,1.3 v0 a1.3,1.3 0 0 1 -1.3,1.3 h-4.4 a1.3,1.3 0 0 1 -1.3,-1.3 v-0 a1.3,1.3 0 0 1 1.3,-1.3 z" fill="#A5A299"/><path d="M43.7,75.8 h19.6 a2.2,2.2 0 0 1 2.2,2.2 v0 a2.2,2.2 0 0 1 -2.2,2.2 h-19.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-0 a2.2,2.2 0 0 1 2.2,-2.2 z" fill="#A5A299"/></g></svg>
+<div><h1>对白</h1><p>给当贝 D5X Pro 投影仪写的视频播放器：放 U 盘里的片子，自动找英文字幕，只用遥控器操作</p></div>
+</header>
+
+<div class="two">
+<section>
+<h2>安装和更新</h2>
+<ol>
+<li>把安装包拷到 U 盘最外层，插到投影仪上。</li>
+<li>用投影仪的文件管理打开它，选中安装包安装。提示「未知来源」时选允许。</li>
+<li>第一次打开时会询问能否读取存储，选允许，不然看不到 U 盘。</li>
+</ol>
+<p class="note">更新时直接覆盖安装，看到哪里、用哪条字幕都会保留。</p>
+</section>
+<section>
+<h2>找片子</h2>
+<ul>
+<li>插上 U 盘，首页就列出里面的文件夹和视频；只有一部片子的文件夹，点一下直接播放。</li>
+<li>没看完的片子排在最上面的「继续看」。想拿掉某一部：选中它，按菜单键。</li>
+<li>也能在投影仪的文件管理里点视频，选「对白」。</li>
+</ul>
+</section>
+</div>
+
+<h2>播放时的遥控器</h2>
+<table>
+<tr><td>确定键</td><td>暂停，再按继续</td></tr>
+<tr><td>左键、右键</td><td>后退、前进 10 秒。按住不放快速拖动，松手开始放</td></tr>
+<tr><td>上键</td><td>重听这一句台词；马上再按，回到上一句</td></tr>
+<tr><td>下键</td><td>字幕：换一条、对时间、调大小和高低、上网找</td></tr>
+<tr><td>菜单键</td><td>换音轨、播放速度、上一个和下一个、用别的播放器打开</td></tr>
+<tr><td>返回键</td><td>退出，自动记住看到哪里</td></tr>
+</table>
+
+<h2>英文字幕从哪里来</h2>
+<p>打开片子时按这个顺序自动选：片子自带的英文字幕，同一个文件夹里的字幕文件，以前下载过的，最后才上网找。</p>
+<table>
+<tr><td>什么时候自动上网</td><td>片子没有英文字幕，而且名字里有年份、集数或清晰度。其他视频不会自动找，按下键可以手动找</td></tr>
+<tr><td>片名认错了</td><td>按下键，选「换个片名再找」。中文、英文都行，剧集要写集数，例如 Friends S01E05</td></tr>
+<tr><td>换一条字幕</td><td>按下键直接选，马上生效。排在前面的，版本和你的文件更接近</td></tr>
+<tr><td>网上没有</td><td>按下键，选「用手机传字幕文件」，扫码后把 srt、ass、vtt 或 zip 传上去</td></tr>
+</table>
+
+<h2>字幕和声音对不上</h2>
+<p>同一部片子有蓝光版、网络版、电视版，开头长短不一样，用了别的版本的字幕就会差几秒。按下键，选「对时间」：</p>
+<ul>
+<li><b>差得不多</b>：左键让字幕提前，右键让字幕延后，每次 0.1 秒，按住更快。</li>
+<li><b>差得多</b>：听到一句话刚开始时按确定键，再从列表里选出是哪一句，会自动算好。</li>
+</ul>
+<p class="note">每部片子各记各的。如果开头对得上、越往后差得越多，说明这条字幕的速度也不同，换一条更省事。</p>
+
+<div class="two">
+<section>
+<h2>能放什么</h2>
+<p>MKV、MP4、TS、MOV、WebM，画面是 H.264、H.265 或 VP9，声音是 AAC、杜比、DTS、TrueHD。自带的文字、ASS 和图形字幕都能显示。</p>
+<p class="note">RMVB、WMV 这类老格式放不了，会说明原因，按确定键可以交给别的播放器。</p>
+</section>
+<section>
+<h2>联网和隐私</h2>
+<p>只在找字幕时联网，发出去的只有片名、年份、集数和文件指纹。传字幕页只在打开时运行，只限家里的无线网。没有广告，不收集数据。</p>
+<p class="note">字幕来自免费的公开网站，以后有可能停用，那时仍然可以用手机传。</p>
+</section>
+</div>
+
+<h2>出问题时</h2>
+<p>在首页按菜单键，选「诊断日志」，用手机扫码或电脑打开屏幕上的网址就能下载。里面没有片名和文件名。</p>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>对白 · 传字幕</title>
+<style>
+:root{--bg:#fafaf8;--ink:#1a1a1a;--sub:#6f6f6f;--line:#dcdcd8;--panel:#fff;--acc:#1a1a1a;--on:#fff;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--ink:#e6e6e6;--sub:#9a9a9a;--line:#333;--panel:#1f1f1f;--acc:#e6e6e6;--on:#111;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:26px;margin:0 0 4px}
+#film{color:var(--sub);margin:0 0 22px;overflow-wrap:anywhere}
+.drop{border:1.5px dashed var(--line);border-radius:18px;background:var(--panel);padding:40px 20px;text-align:center;transition:border-color .15s}
+.drop.over{border-color:var(--acc);border-style:solid}
+.drop p{margin:14px 0 0;color:var(--sub);font-size:14px}
+button,.btn{font:inherit;font-weight:500;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:9px 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--on);padding:12px 32px;font-size:17px}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{padding:12px 0;border-bottom:1px solid var(--line)}
+.t{overflow-wrap:anywhere}
+.s{color:var(--sub);font-size:14px}.bad{color:var(--bad)}
+.note{color:var(--sub);font-size:14px;margin:44px 0 12px}
+#off{display:none;background:var(--bad);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:18px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>对白</h1><p id="film">正在连接投影仪…</p>
+<div id="off">连不上投影仪了。请确认投影仪还停在扫码那一页，并且和这台设备连着同一个无线网。</div>
+<section id="send" hidden>
+  <div class="drop" id="drop">
+    <button class="main" id="pick">选择字幕文件</button>
+    <p>能用 srt、ass、ssa、vtt 和 zip 压缩包。在电脑上也可以直接拖到这里。</p>
+    <input type="file" id="file" multiple hidden>
+  </div>
+  <ul id="jobs" aria-live="polite"></ul>
+</section>
+<p class="note">诊断日志只记运行情况，出问题时下载来看原因，不会自动发给任何人。</p>
+<a class="btn" href="/api/log" download>下载诊断日志</a>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const good=n=>/\.(srt|ass|ssa|vtt|sub|txt|zip)$/i.test(n);
+const queue=[];let busy=false;
+function add(list){
+  for(const f of list){
+    const li=el("li"),s=el("div","s","排队中");li.append(el("div","t",f.name),s);$("jobs").prepend(li);
+    if(!good(f.name)){s.textContent=/\.(rar|7z)$/i.test(f.name)?"这种压缩包打不开，请先解压，再传里面的字幕文件":"这不是字幕文件";s.className="s bad";continue}
+    if(f.size>20*1048576){s.textContent="文件太大了，不像是字幕";s.className="s bad";continue}
+    queue.push({f,s});
+  }
+  run();
+}
+async function run(){
+  if(busy)return;busy=true;
+  while(queue.length){
+    const {f,s}=queue.shift();s.textContent="正在传…";
+    try{
+      const r=await fetch("/api/upload?name="+encodeURIComponent(f.name),{method:"POST",headers:{"X-Duibai":"1"},body:f});
+      const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.msg||"没传成");s.textContent=j.msg||"传好了，投影仪上已经换成这条字幕";$("off").style.display="none";
+    }catch(e){const net=e instanceof TypeError;if(net)$("off").style.display="block";s.textContent=net?"和投影仪的连接断了":e.message;s.className="s bad"}
+  }
+  busy=false;
+}
+$("pick").onclick=()=>$("file").click();$("file").onchange=e=>{add([...e.target.files]);e.target.value=""};
+let over=0;
+addEventListener("dragover",e=>e.preventDefault());
+addEventListener("dragenter",e=>{e.preventDefault();over++;$("drop").classList.add("over")});
+addEventListener("dragleave",()=>{if(--over<=0){over=0;$("drop").classList.remove("over")}});
+addEventListener("drop",e=>{e.preventDefault();over=0;$("drop").classList.remove("over");if(!$("send").hidden)add([...e.dataTransfer.files])});
+(async()=>{
+  try{const d=await(await fetch("/api/state",{cache:"no-store"})).json();$("send").hidden=!d.film;$("film").textContent=d.film?"给《"+d.film+"》传字幕":"要传字幕，请先在投影仪上打开片子，再按下键，选「用手机传字幕文件」。"}
+  catch(e){$("film").textContent="";$("off").style.display="block"}
+})();
+</script>
+</body>
+</html>
