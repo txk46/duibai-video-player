@@ -4,7 +4,9 @@
 
 给当贝 D5X Pro 投影仪（安卓 9）写的视频播放器：放 U 盘里的电影和剧集，自动找英文字幕，只用遥控器操作。
 
-当前版本 **1.0**。怎么安装、按哪个键，见 [使用说明.pdf](使用说明.pdf)。
+当前版本 **1.0**：[下载安装包](https://github.com/txk46/duibai-video-player/releases/latest)。怎么安装、按哪个键，见 [使用说明.pdf](使用说明.pdf)。
+
+个人作品，和当贝公司无关。只在这款投影仪和两台安卓模拟器（安卓 9、Android TV 14）上测过，别的设备不保证能用。
 
 ## 能做什么
 
@@ -57,15 +59,17 @@ echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
 | `app/` | 安卓部分：浏览 U 盘、播放、找字幕、传字幕 |
 | `tools/` | 图标、横幅和说明书的源文件 |
 
-## 用到的组件
+## 许可
+
+对白用 NextLib 解码 DTS、杜比和内嵌字幕，所以整个项目按 [GPL-3.0](LICENSE) 开源：可以自由使用、修改和分发；把安装包或改过的版本给别人时，要按同一许可提供源码。用到的组件：
 
 | 组件 | 许可 |
 | --- | --- |
 | Media3 1.11.1（播放引擎） | Apache-2.0 |
-| NextLib 1.11.1-0.19.0（DTS、杜比、TrueHD 解码和内嵌字幕） | GPL-3.0 |
+| NextLib 1.11.1-0.19.0（内含 FFmpeg、libass 等，[源码](https://github.com/anilbeesetti/nextlib/tree/v1.11.1-0.19.0)） | GPL-3.0 |
 | 思源黑体 | SIL OFL 1.1 |
 | ZXing 3.5.4（二维码） | Apache-2.0 |
 
-自己用没有限制。把安装包发给别人时，要按 GPL-3.0 同时提供全部源码。许可全文在 `app/src/main/assets/licenses/`。
+组件的许可全文在 `app/src/main/assets/licenses/`；libass、FreeType 等的许可在安装包的 `assets/native-dependencies/` 里。
 
 同一台投影仪上的另外两个应用：[灯下](https://github.com/txk46/dengxia-epub-reader)（EPUB）、[展卷](https://github.com/txk46/zhanjuan-pdf-reader)（PDF）。
