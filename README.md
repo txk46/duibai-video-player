@@ -73,4 +73,4 @@ echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
 
 组件的许可全文在 `app/src/main/assets/licenses/`；libass、FreeType 等的许可在安装包的 `assets/native-dependencies/` 里。
 
-同一台投影仪上的另外两个应用：[灯下](https://github.com/txk46/dengxia-epub-reader)（EPUB）、[展卷](https://github.com/txk46/zhanjuan-pdf-reader)（PDF）。
+同一台投影仪上的另外四个应用：[灯下](https://github.com/txk46/dengxia-epub-reader)（EPUB）、[展卷](https://github.com/txk46/zhanjuan-pdf-reader)（PDF）、[余音](https://github.com/txk46/yuyin-music-player)（音乐）、[抽屉](https://github.com/txk46/chouti-file-manager)（文件管理）。
