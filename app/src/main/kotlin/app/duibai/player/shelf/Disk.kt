@@ -1,6 +1,8 @@
 package app.duibai.player.shelf
 
+import android.content.Context
 import android.os.Environment
+import android.os.storage.StorageManager
 import app.duibai.core.Names
 import app.duibai.player.App
 import java.io.File
@@ -16,11 +18,11 @@ object Disk {
     fun isVideo(f: File): Boolean { val n = f.name; return !n.startsWith(".") && ext(n) in VIDEO && (f.length() > if (ext(n) == "ts") 4L shl 20 else 100_000L) }
 
     fun roots(): List<File> {
-        val l = ArrayList<File>(); val inner = Environment.getExternalStorageDirectory()
+        val l = ArrayList<File>()
         fun add(f: File) { if (f.isDirectory && f.canRead() && l.none { same(it, f) } && f.list()?.isNotEmpty() == true) l.add(f) }
+        // 直接问系统有哪些盘。别用 getExternalFilesDirs：这么一问，系统会在每个盘上建一个空的 Android/data/…
+        try { (App.ctx.getSystemService(Context.STORAGE_SERVICE) as StorageManager).storageVolumes.forEach { v -> v.uuid?.let { add(File("/storage/$it")) } } } catch (_: Exception) {}
         for (base in listOf("/storage", "/mnt/media_rw", "/mnt/usb_storage", "/mnt/usb", "/mnt/usbhost")) File(base).listFiles()?.forEach { if (it.name !in INNER) add(it) }
-        // 有的系统不让列 /storage，从应用自己的外部目录反推 U 盘的位置
-        App.ctx.getExternalFilesDirs(null).filterNotNull().forEach { d -> val r = File(d.path.substringBefore("/Android/data")); if (r.path != inner.path) add(r) }
         try { File("/proc/mounts").forEachLine { x -> val p = x.split(' ').getOrNull(1) ?: return@forEachLine; if ((p.startsWith("/storage/") || p.startsWith("/mnt/usb")) && "emulated" !in p && "self" !in p) add(File(p)) } } catch (_: Exception) {}
         return l
     }

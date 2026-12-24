@@ -48,7 +48,7 @@ class BrowseLayer(stage: Stage, private val dir: File? = null, private val name:
                 }
             } catch (e: Exception) { Logs.i("文件夹读不了 ${e.message}"); bad = true }
             App.ui { if (g == gen && !closing) { where = at; val cur = items.getOrNull(list.i)?.file?.path; val same = items.map { it.file.path } == out.map { it.file.path }; if (same) for (i in out.indices) if (out[i].count < 0) { out[i].count = items[i].count; out[i].only = items[i].only }
-                items = out.filter { it.count != 0 }; state = if (bad) 3 else 1; if (!quiet || !same) list.reset(items.size, maxOf(0, items.indexOfFirst { it.file.path == cur })); redraw(); count(g) } }
+                items = out.filter { it.count != 0 }; state = if (bad) 3 else 1; if (!quiet || !same || items.size != list.count) list.reset(items.size, maxOf(0, items.indexOfFirst { it.file.path == cur })); redraw(); count(g) } }
         }
     }
     private fun add(out: ArrayList<Item>, d: File) { val (ds, vs) = Disk.list(d); for (x in ds) out.add(folder(x, x.name)); for (x in vs) { val m = Media(x); out.add(Item(x, false, m.label, Names.strip(x.name), x.length(), m.key)) } }
